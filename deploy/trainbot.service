@@ -1,0 +1,29 @@
+[Unit]
+Description=Train seat Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=trainbot
+Group=trainbot
+WorkingDirectory=/opt/trainbot
+EnvironmentFile=/etc/trainbot/env
+Environment=TRAINBOT_DATA_DIR=/var/lib/trainbot
+Environment=TRAINBOT_CONFIG=/etc/trainbot/config.json
+Environment=TZ=Asia/Kolkata
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/trainbot/bot.py
+Restart=always
+RestartSec=10
+# stop = SIGTERM; give the bot a moment to finish its current step
+TimeoutStopSec=30
+
+# hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/trainbot
+
+[Install]
+WantedBy=multi-user.target

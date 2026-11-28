@@ -1,0 +1,47 @@
+{
+  "telegram": {
+    "enabled": true,
+    "bot_token": "YOUR_VALUE_HERE",
+    "chat_id": "YOUR_VALUE_HERE"
+  },
+  "api": {
+    "base_url": "https://api.irctc.dev/api/v1",
+    "key_file": "/Users/prasad.gollu/Documents/api.txt",
+    "credits_at_start": 109980,
+    "min_seconds_between_calls": 0.5
+  },
+  "travel_settings": {
+    "dates": [
+      "30-12-2026"
+    ],
+    "classes": [
+      "3A"
+    ],
+    "quota": "GN",
+    "alert_on_rac": true,
+    "check_interval_seconds": 3600
+  },
+  "routes": {
+    "SC-TUNI": [
+      {
+        "no": "12740",
+        "name": "Garib Rath Express"
+      }
+    ],
+    "TUNI-SC": [
+      {
+        "no": "12739",
+        "name": "Garib Rath Express"
+      }
+    ]
+  },
+  "trains": [
+    {
+      "no": "12740",
+      "name": "Garib Rath Express",
+      "from": "SC",
+      "to": "TUNI"
+    }
+  ],
+  "cache_minutes": 1
+}
